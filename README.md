@@ -34,3 +34,5 @@ The plots illustrate how thermal penetration into the solid increases with time.
 - NumPy
 - Matplotlib
 - SciPy
+
+![Temperature Profiles](TemperatureProfiles.png)
