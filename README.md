@@ -1,38 +1,47 @@
-# 1D Transient Heat Conduction in a Semi-Infinite Solid
+# 1D Transient Heat Conduction
 
-## Overview
-This project studies one-dimensional transient heat conduction in a semi-infinite solid subjected to a sudden change in surface temperature.
-
-The analytical solution is used to calculate and visualize temperature distributions at different time instants.
+Numerical and analytical study of one-dimensional transient heat conduction in a semi-infinite solid using explicit, implicit and Crank–Nicolson finite difference schemes.
 
 ## Problem Description
-The solid is initially at a uniform temperature. At time t = 0, its surface temperature is suddenly increased and maintained at a constant value.
 
-## Physical Parameters
-- Thermal diffusivity: alpha = 1.0 × 10⁻⁵ m²/s
-- Initial temperature: Ti = 20°C
-- Surface temperature: T∞ = 200°C
+The problem considers transient heat conduction in a semi-infinite solid initially at a uniform temperature, subjected to a sudden change in surface temperature.
 
-## Analytical Solution
+The governing equation is:
 
-The temperature distribution is calculated using the error-function solution:
+\[
+\frac{\partial T}{\partial t}
+=
+\alpha \frac{\partial^2 T}{\partial x^2}
+\]
 
-T(x,t) = T∞ + (Ti - T∞) × erf[x / (2√(alpha × t))]
+The analytical solution is obtained using the error function.
+
+## Numerical Methods
+
+Three finite difference schemes were implemented:
+
+- FTCS (Explicit)
+- BTCS (Fully Implicit)
+- Crank–Nicolson
+
+## Analysis and Validation
+
+- Computational domain selection based on a temperature tolerance
+- Stability analysis of the FTCS scheme
+- Comparison of numerical solutions with the analytical solution
+- Accuracy analysis for different time-step sizes
+- Error comparison at multiple time instants
+- Computational cost comparison of all three schemes
+- Implementation of a non-uniform spatial grid
+- Early-time accuracy comparison between uniform and non-uniform grids
 
 ## Results
 
-Temperature profiles are plotted at:
-- t = 0.1 s
-- t = 0.5 s
-- t = 1.0 s
-- t = 2.0 s
+Temperature profiles at different time instants are plotted using the analytical solution.
 
-The plots illustrate how thermal penetration into the solid increases with time.
+## Tools and Libraries
 
-## Tools Used
-- Python
-- NumPy
-- Matplotlib
-- SciPy
+Python, NumPy, Matplotlib, SciPy
+
 
 ![Temperature Profiles](TemperatureProfiles.png)
